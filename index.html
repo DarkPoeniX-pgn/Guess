@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zahlen-Raten</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin: 0;
+    text-align: center;
+  }
+  h1 { font-size: 2.5rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+  input {
+    font-size: 1.5rem;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    width: 150px;
+    text-align: center;
+    margin: 10px;
+  }
+  button {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #fa709a;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px;
+  }
+  #message { font-size: 1.4rem; margin: 20px; min-height: 40px; }
+  a { color: white; margin-top: 30px; text-decoration: none; opacity: 0.8; }
+</style>
+</head>
+<body>
+  <h1>🔢 Zahlen-Raten</h1>
+  <p>Ich denke an eine Zahl zwischen 1 und 100</p>
+  <input type="number" id="guess" min="1" max="100" placeholder="Deine Zahl">
+  <button onclick="checkGuess()">Raten</button>
+  <div id="message"></div>
+  <button onclick="newGame()">Neues Spiel</button>
+  <a href="index.html">← Zurück zur Übersicht</a>
+
+<script>
+let secret = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
+
+function checkGuess() {
+  const guess = parseInt(document.getElementById('guess').value);
+  const msg = document.getElementById('message');
+  if (isNaN(guess) || guess < 1 || guess > 100) {
+    msg.textContent = 'Bitte eine Zahl zwischen 1 und 100 eingeben!';
+    return;
+  }
+  attempts++;
+  if (guess === secret) {
+    msg.textContent = `Richtig! 🎉 Du hast ${attempts} Versuche gebraucht.`;
+  } else if (guess < secret) {
+    msg.textContent = 'Zu klein! Versuch es nochmal.';
+  } else {
+    msg.textContent = 'Zu groß! Versuch es nochmal.';
+  }
+}
+
+function newGame() {
+  secret = Math.floor(Math.random() * 100) + 1;
+  attempts = 0;
+  document.getElementById('message').textContent = '';
+  document.getElementById('guess').value = '';
+}
+</script>
+</body>
+</html>
